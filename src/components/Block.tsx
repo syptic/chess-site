@@ -60,7 +60,7 @@ function Block({ x, y, blockId }: BlockProps) {
             throw new Error("No piece data provided");
         }
         setPiecesInfo && setPiecesInfo(prev => {
-            const newPieceInfo = [...prev];
+            const newPieceInfo = prev.map(row => [...row]);
             newPieceInfo[fromY][fromX] = "";
             newPieceInfo[y][x] = pieceData;
             return newPieceInfo;
